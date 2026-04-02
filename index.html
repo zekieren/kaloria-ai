@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#00D68F">
+  <meta name="description" content="Kaloria AI - Akıllı Kalori Takip">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kaloria AI">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Kaloria AI</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="splash-screen">
+  <div class="splash-content">
+    <div class="splash-logo-wrap">
+      <svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="45" fill="#00D68F" fill-opacity="0.15"/><circle cx="45" cy="45" r="32" fill="#00D68F" fill-opacity="0.2"/><text x="45" y="56" text-anchor="middle" font-size="30">🥗</text></svg>
+    </div>
+    <h1 class="splash-title">Kaloria <span>AI</span></h1>
+    <p class="splash-sub">Akıllı Beslenme Takibi</p>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="auth-screen" class="screen hidden">
+  <div class="auth-bg"></div>
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <span>🥗</span>
+      <h1>Kaloria AI</h1>
+      <p>Akıllı beslenme yolculuğuna başla</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="atab active" id="tab-login" onclick="showAuthTab('login')">Giriş Yap</button>
+        <button class="atab" id="tab-register" onclick="showAuthTab('register')">Kayıt Ol</button>
+      </div>
+      <!-- Login -->
+      <div id="login-form">
+        <div class="fgroup"><label>E-posta</label><input type="email" id="login-email" placeholder="ornek@email.com" autocomplete="email"></div>
+        <div class="fgroup"><label>Şifre</label><input type="password" id="login-password" placeholder="Şifreniz" autocomplete="current-password"></div>
+        <button class="btn-primary bfull" onclick="handleLogin()">Giriş Yap</button>
+      </div>
+      <!-- Register -->
+      <div id="register-form" class="hidden">
+        <div class="fgroup"><label>Ad Soyad</label><input type="text" id="reg-name" placeholder="Adınız Soyadınız"></div>
+        <div class="fgroup"><label>E-posta</label><input type="email" id="reg-email" placeholder="ornek@email.com" autocomplete="email"></div>
+        <div class="fgroup"><label>Şifre</label><input type="password" id="reg-password" placeholder="En az 6 karakter" autocomplete="new-password"></div>
+        <button class="btn-primary bfull" onclick="handleRegister()">Kayıt Ol</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div id="setup-screen" class="screen hidden">
+  <div class="setup-wrap">
+    <div class="setup-top">
+      <div class="setup-icon">🎯</div>
+      <h2>Profilinizi Oluşturun</h2>
+      <p>Size özel plan için birkaç bilgi gerekiyor</p>
+      <div class="step-dots">
+        <span class="sdot active" id="sdot1"></span>
+        <span class="sdot" id="sdot2"></span>
+        <span class="sdot" id="sdot3"></span>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="setup-1" class="setup-step active">
+      <h3>Temel Bilgiler</h3>
+      <div class="fgroup"><label>Yaş</label><input type="number" id="s-age" placeholder="25" min="10" max="100"></div>
+      <div class="fgroup"><label>Cinsiyet</label>
+        <div class="radio-row">
+          <label class="rcard"><input type="radio" name="gender" value="male"><span>👨 Erkek</span></label>
+          <label class="rcard"><input type="radio" name="gender" value="female"><span>👩 Kadın</span></label>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Boy (cm)</label><input type="number" id="s-height" placeholder="175" min="100" max="250"></div>
+        <div class="fgroup"><label>Kilo (kg)</label><input type="number" id="s-weight" placeholder="70" min="30" max="300"></div>
+      </div>
+      <button class="btn-primary bfull mt8" onclick="gotoStep(2)">Devam →</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="setup-2" class="setup-step">
+      <h3>Aktivite Seviyesi</h3>
+      <div class="activity-list">
+        <label class="acard"><input type="radio" name="activity" value="sedentary"><div class="acard-inner"><span>🛋️</span><div><b>Hareketsiz</b><small>Masa başı iş, az hareket</small></div></div></label>
+        <label class="acard"><input type="radio" name="activity" value="light"><div class="acard-inner"><span>🚶</span><div><b>Az Aktif</b><small>Haftada 1-3 gün egzersiz</small></div></div></label>
+        <label class="acard"><input type="radio" name="activity" value="moderate"><div class="acard-inner"><span>🏃</span><div><b>Orta Aktif</b><small>Haftada 3-5 gün egzersiz</small></div></div></label>
+        <label class="acard"><input type="radio" name="activity" value="active"><div class="acard-inner"><span>🏋️</span><div><b>Aktif</b><small>Haftada 6-7 gün egzersiz</small></div></div></label>
+        <label class="acard"><input type="radio" name="activity" value="very_active"><div class="acard-inner"><span>🔥</span><div><b>Çok Aktif</b><small>Ağır fiziksel iş / spor</small></div></div></label>
+      </div>
+      <div class="setup-nav"><button class="btn-sec" onclick="gotoStep(1)">← Geri</button><button class="btn-primary" onclick="gotoStep(3)">Devam →</button></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="setup-3" class="setup-step">
+      <h3>Hedefiniz Nedir?</h3>
+      <div class="goal-list">
+        <label class="gcard"><input type="radio" name="goal" value="lose"><div class="gcard-inner"><span>📉</span><b>Kilo Ver</b><small>Kalori açığı oluştur</small></div></label>
+        <label class="gcard"><input type="radio" name="goal" value="maintain"><div class="gcard-inner"><span>⚖️</span><b>Kiloyu Koru</b><small>Sağlıklı beslenme</small></div></label>
+        <label class="gcard"><input type="radio" name="goal" value="gain"><div class="gcard-inner"><span>💪</span><b>Kilo Al</b><small>Kas kütlesi artır</small></div></label>
+      </div>
+      <div class="fgroup mt8"><label>Hedef Kilo (kg) — isteğe bağlı</label><input type="number" id="s-target" placeholder="65" min="30" max="300"></div>
+      <div class="setup-nav"><button class="btn-sec" onclick="gotoStep(2)">← Geri</button><button class="btn-primary" onclick="completeSetup()">Başla 🚀</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="hdr-left">
+      <span class="hdr-logo">🥗</span>
+      <div><h2 id="hdr-title">Kaloria AI</h2><p id="hdr-date"></p></div>
+    </div>
+    <div class="hdr-right">
+      <button class="icon-btn" onclick="showProfileModal()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Pages -->
+  <main class="app-main">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="pscroll">
+
+        <div class="greeting-card">
+          <div><h3 id="greet-text">Merhaba! 👋</h3><p id="greet-name" class="greet-sub">Yükleniyor...</p></div>
+          <div class="streak-box"><span>🔥</span><span id="streak-num">0</span></div>
+        </div>
+
+        <!-- Calorie Ring -->
+        <div class="cal-card">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="82" class="ring-track"/>
+              <circle cx="100" cy="100" r="82" class="ring-prog" id="ring-prog" style="stroke-dashoffset:515.22"/>
+            </svg>
+            <div class="ring-inner">
+              <span id="cal-consumed" class="ring-big">0</span>
+              <span class="ring-unit">kcal</span>
+              <span id="cal-goal-lbl" class="ring-goal">/ 0 hedef</span>
+            </div>
+          </div>
+          <div class="cal-row">
+            <div class="cal-stat"><span>🔥</span><b id="cal-remain">0</b><span>Kalan</span></div>
+            <div class="cal-stat"><span>📥</span><b id="cal-eaten">0</b><span>Alınan</span></div>
+            <div class="cal-stat"><span>⚡</span><b id="cal-burned">0</b><span>Yakılan</span></div>
+          </div>
+        </div>
+
+        <!-- Macros -->
+        <div class="macro-row">
+          <div class="mcard prot"><div class="mcard-top"><span>🥩</span><b id="m-prot">0g</b></div><span class="mlabel">Protein</span><div class="mbar"><div id="mbar-prot" class="mfill" style="width:0%"></div></div></div>
+          <div class="mcard carb"><div class="mcard-top"><span>🍞</span><b id="m-carb">0g</b></div><span class="mlabel">Karb.</span><div class="mbar"><div id="mbar-carb" class="mfill" style="width:0%"></div></div></div>
+          <div class="mcard fats"><div class="mcard-top"><span>🥑</span><b id="m-fat">0g</b></div><span class="mlabel">Yağ</span><div class="mbar"><div id="mbar-fat" class="mfill" style="width:0%"></div></div></div>
+        </div>
+
+        <!-- Water Summary -->
+        <div class="water-sum-card" onclick="showPage('water')">
+          <div class="wscard-left"><span>💧</span><div><b>Su Takibi</b><small id="water-sum-txt">0 / 2500 ml</small></div></div>
+          <div class="wsbar-wrap"><div id="wsbar-fill" class="wsbar-fill" style="width:0%"></div></div>
+          <span class="chevron">›</span>
+        </div>
+
+        <!-- Meals -->
+        <div class="section-block">
+          <div class="sec-hdr"><h3>Bugünün Öğünleri</h3><button class="btn-add-sm" onclick="showPage('scan')">+ Ekle</button></div>
+          <div id="meals-list">
+            <div class="empty-state"><span>🍽️</span><p>Henüz öğün eklenmedi</p><button class="btn-outline" onclick="showPage('scan')">İlk öğünü ekle</button></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCAN -->
+    <div id="page-scan" class="page">
+      <div class="pscroll">
+        <div class="page-head"><h2>Yemek Ekle 📷</h2><p>Fotoğraf çek veya manuel gir</p></div>
+
+        <div class="scan-opts">
+          <button class="scan-opt" onclick="document.getElementById('cam-input').click()"><span>📷</span><span>Fotoğraf Çek</span></button>
+          <button class="scan-opt" onclick="document.getElementById('gal-input').click()"><span>🖼️</span><span>Galeriden Seç</span></button>
+        </div>
+        <input type="file" id="cam-input" accept="image/*" capture="environment" style="display:none" onchange="handleImageSelect(event)">
+        <input type="file" id="gal-input" accept="image/*" style="display:none" onchange="handleImageSelect(event)">
+
+        <div id="scan-preview" class="scan-preview hidden">
+          <img id="prev-img" src="" alt="Yemek">
+          <button class="btn-ai" onclick="analyzeFood()"><span>🤖</span> AI ile Analiz Et</button>
+        </div>
+
+        <div id="scan-result" class="scan-result hidden">
+          <div class="result-hdr"><span>🤖</span><h3>AI Analiz Sonucu</h3></div>
+          <div class="result-body">
+            <p id="res-name" class="res-name">-</p>
+            <p id="res-cal" class="res-cal">0 kcal</p>
+            <div class="res-macros">
+              <span id="res-prot">P: -</span>
+              <span id="res-carb">K: -</span>
+              <span id="res-fat">Y: -</span>
+            </div>
+            <p id="res-portion" class="res-portion"></p>
+          </div>
+          <div class="result-actions">
+            <button class="btn-primary" onclick="addScannedMeal()">✓ Kaydet</button>
+            <button class="btn-sec" onclick="resetScan()">Yeniden Tara</button>
+          </div>
+        </div>
+
+        <div class="divider-text"><span>veya manuel giriş</span></div>
+
+        <div class="manual-wrap">
+          <h3>Manuel Giriş</h3>
+          <div class="fgroup"><label>Yemek Adı</label><input type="text" id="man-name" placeholder="Tavuk ızgara..."></div>
+          <div class="frow">
+            <div class="fgroup"><label>Kalori (kcal)</label><input type="number" id="man-cal" placeholder="250" min="0"></div>
+            <div class="fgroup"><label>Porsiyon</label><input type="text" id="man-portion" placeholder="1 porsiyon"></div>
+          </div>
+          <div class="frow">
+            <div class="fgroup"><label>Protein (g)</label><input type="number" id="man-prot" placeholder="0" min="0"></div>
+            <div class="fgroup"><label>Karb. (g)</label><input type="number" id="man-carb" placeholder="0" min="0"></div>
+            <div class="fgroup"><label>Yağ (g)</label><input type="number" id="man-fat" placeholder="0" min="0"></div>
+          </div>
+          <div class="fgroup"><label>Öğün Tipi</label>
+            <select id="man-type">
+              <option value="breakfast">🌅 Kahvaltı</option>
+              <option value="lunch">☀️ Öğle Yemeği</option>
+              <option value="dinner">🌙 Akşam Yemeği</option>
+              <option value="snack">🍎 Atıştırmalık</option>
+            </select>
+          </div>
+          <button class="btn-primary bfull" onclick="addManualMeal()">Kaydet</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WATER -->
+    <div id="page-water" class="page">
+      <div class="pscroll">
+        <div class="page-head"><h2>Su Takibi 💧</h2><p>Günlük su ihtiyacını takip et</p></div>
+
+        <div class="water-visual">
+          <div class="bottle-wrap">
+            <div class="bottle-body">
+              <div id="bottle-fill" class="bottle-fill" style="height:0%">
+                <div class="wave"></div>
+              </div>
+            </div>
+          </div>
+          <div class="water-nums">
+            <span id="w-cur" class="wbig">0</span><span class="wunit">ml</span>
+            <span class="wdiv">/</span>
+            <span id="w-goal" class="wgoal">2500</span><span class="wunit">ml</span>
+          </div>
+          <div class="water-pct-row">
+            <span id="w-pct" class="wpct">0%</span>
+            <span id="w-glasses" class="wglasses">0 bardak</span>
+          </div>
+        </div>
+
+        <div class="water-quick">
+          <h3>Hızlı Ekle</h3>
+          <div class="wbtns">
+            <button class="wbtn" onclick="addWater(150)"><span>🥤</span><span>150 ml</span></button>
+            <button class="wbtn" onclick="addWater(200)"><span>🥤</span><span>200 ml</span></button>
+            <button class="wbtn" onclick="addWater(300)"><span>💧</span><span>300 ml</span></button>
+            <button class="wbtn" onclick="addWater(500)"><span>🍶</span><span>500 ml</span></button>
+          </div>
+          <div class="custom-w">
+            <input type="number" id="cust-w" placeholder="Özel miktar (ml)" min="1">
+            <button class="btn-primary" onclick="addCustomWater()">Ekle</button>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="sec-hdr"><h3>Bugünkü Kayıtlar</h3><button class="btn-text-sm" onclick="resetWater()">Sıfırla</button></div>
+          <div id="water-log"></div>
+        </div>
+
+        <div class="water-goal-set">
+          <h3>Günlük Hedef</h3>
+          <div class="wgoal-row">
+            <input type="number" id="w-goal-input" placeholder="2500" min="500">
+            <span>ml</span>
+            <button class="btn-primary" onclick="setWaterGoal()">Kaydet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN -->
+    <div id="page-plan" class="page">
+      <div class="pscroll">
+        <div class="page-head"><h2>Diyet Planınız 📋</h2><p>Kişisel kalori ve beslenme hedefiniz</p></div>
+
+        <div class="plan-card">
+          <h3>Vücut Ölçüleri</h3>
+          <div class="stats-grid">
+            <div class="sitem"><span class="slabel">Boy</span><span id="pl-height" class="sval">-</span></div>
+            <div class="sitem"><span class="slabel">Kilo</span><span id="pl-weight" class="sval">-</span></div>
+            <div class="sitem"><span class="slabel">Yaş</span><span id="pl-age" class="sval">-</span></div>
+            <div class="sitem"><span class="slabel">BMI</span><span id="pl-bmi" class="sval">-</span></div>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <h3>Kalori Hedefleri</h3>
+          <div class="plan-items">
+            <div class="pitem"><div class="pitem-l"><span>🧬</span><div><b>BMR</b><small>Bazal metabolizma hızı</small></div></div><span id="pl-bmr" class="pval">-</span></div>
+            <div class="pitem"><div class="pitem-l"><span>⚡</span><div><b>TDEE</b><small>Günlük enerji ihtiyacı</small></div></div><span id="pl-tdee" class="pval">-</span></div>
+            <div class="pitem highlight"><div class="pitem-l"><span>🎯</span><div><b>Hedef Kalori</b><small id="pl-goal-desc">Hedefinize göre</small></div></div><span id="pl-goal" class="pval primary">-</span></div>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <h3>Makro Dağılımı</h3>
+          <div class="macro-plan">
+            <div class="mprow"><div class="mprow-l"><span class="mdot prot"></span><span>Protein (%30)</span></div><span id="pl-prot">-</span></div>
+            <div class="mprow"><div class="mprow-l"><span class="mdot carb"></span><span>Karbonhidrat (%40)</span></div><span id="pl-carb">-</span></div>
+            <div class="mprow"><div class="mprow-l"><span class="mdot fat"></span><span>Yağ (%30)</span></div><span id="pl-fat-g">-</span></div>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <h3>Öğün Dağılımı</h3>
+          <div class="schedule">
+            <div class="sched-item"><span class="stime">07:00</span><div><b>🌅 Kahvaltı</b><small id="sched-bf">-</small></div></div>
+            <div class="sched-item"><span class="stime">10:30</span><div><b>🍎 Ara Öğün</b><small id="sched-s1">-</small></div></div>
+            <div class="sched-item"><span class="stime">13:00</span><div><b>☀️ Öğle</b><small id="sched-lu">-</small></div></div>
+            <div class="sched-item"><span class="stime">16:00</span><div><b>🍌 Ara Öğün</b><small id="sched-s2">-</small></div></div>
+            <div class="sched-item"><span class="stime">19:30</span><div><b>🌙 Akşam</b><small id="sched-di">-</small></div></div>
+          </div>
+        </div>
+
+        <div class="plan-card tips-card">
+          <h3>💡 Öneriler</h3>
+          <div id="tips-list"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- EXAMPLES -->
+    <div id="page-examples" class="page">
+      <div class="pscroll">
+        <div class="page-head"><h2>Örnek Yemekler 🍽️</h2><p>Sağlıklı öğün fikirleri</p></div>
+
+        <div class="cat-tabs">
+          <button class="ctab active" onclick="filterExamples('all')">Tümü</button>
+          <button class="ctab" onclick="filterExamples('breakfast')">☕ Kahvaltı</button>
+          <button class="ctab" onclick="filterExamples('lunch')">🍱 Öğle</button>
+          <button class="ctab" onclick="filterExamples('dinner')">🍽️ Akşam</button>
+          <button class="ctab" onclick="filterExamples('snack')">🍎 Atıştırma</button>
+        </div>
+
+        <div id="examples-list" class="examples-list"></div>
+      </div>
+    </div>
+
+    <!-- HISTORY PAGE -->
+    <div id="page-history" class="page">
+      <div class="pscroll">
+        <div class="page-head"><h2>Geçmiş & İstatistikler 📊</h2><p>Plan uyumunuz ve ilerlemeniz</p></div>
+
+        <!-- Özet Kartlar -->
+        <div class="hist-summary">
+          <div class="hist-stat-card">
+            <span class="hsc-icon">🎯</span>
+            <span id="hist-adherence" class="hsc-val">-%</span>
+            <span class="hsc-lbl">Uyum Oranı</span>
+          </div>
+          <div class="hist-stat-card">
+            <span class="hsc-icon">📅</span>
+            <span id="hist-tracked" class="hsc-val">-</span>
+            <span class="hsc-lbl">Takip Günü</span>
+          </div>
+          <div class="hist-stat-card">
+            <span class="hsc-icon">🔥</span>
+            <span id="hist-streak" class="hsc-val">-</span>
+            <span class="hsc-lbl">Gün Serisi</span>
+          </div>
+        </div>
+
+        <!-- 7 Günlük Bar Grafik -->
+        <div class="hist-chart-card">
+          <div class="hist-chart-hdr">
+            <h3>Son 7 Gün</h3>
+            <span id="hist-avg" class="hist-avg-lbl">Ort: - kcal</span>
+          </div>
+          <div class="hist-chart-area">
+            <div id="hist-bars" class="hist-bars"></div>
+            <div id="hist-goal-line" class="hist-goal-line"></div>
+          </div>
+          <div id="hist-bar-labels" class="hist-bar-labels"></div>
+          <div class="hist-legend">
+            <span class="hleg hleg-green"></span><span>Hedefte</span>
+            <span class="hleg hleg-orange"></span><span>Yakın</span>
+            <span class="hleg hleg-red"></span><span>Uzak</span>
+          </div>
+        </div>
+
+        <!-- Haftalık Rapor -->
+        <div class="hist-report-card">
+          <h3>Haftalık Rapor</h3>
+          <div id="hist-report-items" class="hist-report-items"></div>
+        </div>
+
+        <!-- Günlük Detay Listesi -->
+        <div class="section-block">
+          <div class="sec-hdr"><h3>Son 14 Gün</h3></div>
+          <div id="hist-list" class="hist-list"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="bnav active" onclick="showPage('dashboard')" data-p="dashboard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2"/><polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Ana Sayfa</span>
+    </button>
+    <button class="bnav" onclick="showPage('water')" data-p="water">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Su</span>
+    </button>
+
+    <!-- FAB Scan Button -->
+    <div class="bnav-fab-wrap">
+      <button class="bnav-fab" onclick="showPage('scan')" data-p="scan">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <span class="bnav-fab-label">Tara</span>
+    </div>
+
+    <button class="bnav" onclick="showPage('plan')" data-p="plan">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Plan</span>
+    </button>
+    <button class="bnav" onclick="showPage('examples')" data-p="examples">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 8h1a4 4 0 010 8h-1" stroke="currentColor" stroke-width="2"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" stroke="currentColor" stroke-width="2"/><line x1="6" y1="1" x2="6" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="1" x2="10" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="1" x2="14" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Örnekler</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="modal-profile" class="modal-bg hidden" onclick="closeModal('modal-profile')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-hdr"><h3>Profil & Ayarlar</h3><button class="modal-close" onclick="closeModal('modal-profile')">✕</button></div>
+    <div class="modal-body">
+      <div class="profile-info">
+        <div class="avatar">👤</div>
+        <div><b id="mod-name">-</b><small id="mod-email">-</small></div>
+      </div>
+      <div class="fgroup">
+        <label>Kilo Güncelle (kg)</label>
+        <div class="inline-row">
+          <input type="number" id="upd-weight" placeholder="70" min="30" max="300">
+          <button class="btn-primary-sm" onclick="updateWeight()">Güncelle</button>
+        </div>
+      </div>
+      <button class="btn-sec bfull" onclick="closeModal('modal-profile'); showPage('history')">📊 Geçmiş &amp; İstatistikler</button>
+      <button class="btn-danger bfull mt16" onclick="handleLogout()">🚪 Çıkış Yap</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loader" class="loader-bg hidden">
+  <div class="loader-box">
+    <div class="spin"></div>
+    <p id="loader-txt">Yükleniyor...</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"><span id="toast-msg"></span></div>
+
+<!-- Firebase Compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>

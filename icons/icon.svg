@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#0A0A12"/>
+  <circle cx="256" cy="256" r="200" fill="#00D68F" fill-opacity="0.1"/>
+  <circle cx="256" cy="256" r="150" fill="#00D68F" fill-opacity="0.15"/>
+  <!-- Leaf -->
+  <path d="M256 140 C200 180 170 230 185 290 C200 350 240 370 256 380 C272 370 312 350 327 290 C342 230 312 180 256 140Z" fill="#00D68F"/>
+  <path d="M256 140 L256 380" stroke="#0A0A12" stroke-width="6" stroke-linecap="round"/>
+  <path d="M220 230 C230 220 250 218 260 225" stroke="#0A0A12" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M232 270 C242 258 258 256 268 264" stroke="#0A0A12" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- AI text -->
+  <text x="256" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="52" fill="#00D68F" letter-spacing="-1">AI</text>
+</svg>
