@@ -4,7 +4,10 @@
     "ignore": [
       "firebase.json",
       ".firebase/**",
-      ".claude/**"
+      ".claude/**",
+      "node_modules/**",
+      "package.json",
+      "package-lock.json"
     ],
     "rewrites": [
       {
